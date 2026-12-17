@@ -1,0 +1,72 @@
+{
+  "name": "thai-linebreak",
+  "version": "1.0.0",
+  "description": "Break Thai text at word boundaries in pdfmake and react-pdf, using the built-in Intl.Segmenter with no dictionary and no dependencies.",
+  "keywords": [
+    "thai",
+    "line break",
+    "word segmentation",
+    "pdfmake",
+    "react-pdf",
+    "pdf"
+  ],
+  "license": "MIT",
+  "author": "Spidergy07",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Spidergy07/thai-linebreak.git"
+  },
+  "homepage": "https://github.com/Spidergy07/thai-linebreak#readme",
+  "bugs": {
+    "url": "https://github.com/Spidergy07/thai-linebreak/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pretest": "npm run build",
+    "test": "node --test test/segment.test.mjs test/pdfmake.test.mjs test/react-pdf.test.mjs test/cjs.test.cjs test/runtime.test.mjs",
+    "images": "node scripts/render-images.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@react-pdf/renderer": ">=4.7.0",
+    "pdfmake": ">=0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-pdf/renderer": {
+      "optional": true
+    },
+    "pdfmake": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@react-pdf/renderer": "^4.9.2",
+    "linebreak": "^2.2.0",
+    "pdfjs-dist": "5.5.207",
+    "pdfmake": "^0.3.16",
+    "pdfmake-0.2": "npm:pdfmake@^0.2.23",
+    "react": "^19.3.1",
+    "typescript": "~5.9.3"
+  }
+}
